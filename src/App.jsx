@@ -50,139 +50,274 @@ const BASE_CELL = 48;
 const MIN_CELL = 34;
 const BOARD_PADDING = 24;
 
-const PIECES = [
-  {
-    id: "plus",
-    name: "Plus",
-    color: "bg-blue-500",
-    cells: [
-      [1, 0],
-      [0, 1],
-      [1, 1],
-      [2, 1],
-      [1, 2],
-    ],
-  },
-  {
-    id: "l1",
-    name: "L",
-    color: "bg-violet-400",
-    cells: [
-      [0, 0],
-      [0, 1],
-      [0, 2],
-      [1, 2],
-    ],
-  },
-  {
-    id: "l2",
-    name: "L",
-    color: "bg-violet-600",
-    cells: [
-      [0, 0],
-      [0, 1],
-      [0, 2],
-      [1, 2],
-    ],
-  },
-  {
-    id: "p",
-    name: "P",
-    color: "bg-rose-400",
-    cells: [
-      [0, 0],
-      [1, 0],
-      [0, 1],
-      [1, 1],
-      [0, 2],
-    ],
-  },
-  {
-    id: "square",
-    name: "Square",
-    color: "bg-red-500",
-    cells: [
-      [0, 0],
-      [1, 0],
-      [0, 1],
-      [1, 1],
-    ],
-  },
-  {
-    id: "bar3",
-    name: "3-bar",
-    color: "bg-amber-700",
-    cells: [
-      [0, 0],
-      [0, 1],
-      [0, 2],
-    ],
-  },
-  {
-    id: "z1",
-    name: "Z",
-    color: "bg-fuchsia-500",
-    cells: [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-      [2, 1],
-    ],
-  },
-  {
-    id: "z2",
-    name: "Z",
-    color: "bg-fuchsia-700",
-    cells: [
-      [0, 0],
-      [1, 1],
-      [1, 0],
-      [2, 1],
-    ],
-  },
-  {
-    id: "long-z",
-    name: "Long-Z",
-    color: "bg-purple-400",
-    cells: [
-      [0, 0],
-      [0, 1],
-      [0, 2],
-      [1, 2],
-      [1, 3],
-    ],
-  },
-  {
-    id: "bar2",
-    name: "Two-bar",
-    color: "bg-pink-300",
-    cells: [
-      [0, 0],
-      [0, 1],
-    ],
-  },
-  {
-    id: "t",
-    name: "T",
-    color: "bg-emerald-600",
-    cells: [
-      [1, 0],
-      [0, 1],
-      [1, 1],
-      [2, 1],
-    ],
-  },
-  {
-    id: "little-l",
-    name: "Little L",
-    color: "bg-cyan-400",
-    cells: [
-      [0, 0],
-      [0, 1],
-      [1, 1],
-    ],
-  },
-];
+const PIECE_SETS = {
+  classic: [
+    {
+      id: "plus",
+      name: "Plus",
+      color: "bg-blue-500",
+      cells: [
+        [1, 0],
+        [0, 1],
+        [1, 1],
+        [2, 1],
+        [1, 2],
+      ],
+    },
+    {
+      id: "l1",
+      name: "L",
+      color: "bg-violet-400",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+        [1, 2],
+      ],
+    },
+    {
+      id: "l2",
+      name: "L",
+      color: "bg-violet-600",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+        [1, 2],
+      ],
+    },
+    {
+      id: "p",
+      name: "P",
+      color: "bg-rose-400",
+      cells: [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+        [0, 2],
+      ],
+    },
+    {
+      id: "square",
+      name: "Square",
+      color: "bg-red-500",
+      cells: [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ],
+    },
+    {
+      id: "bar3",
+      name: "3-bar",
+      color: "bg-amber-700",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+      ],
+    },
+    {
+      id: "z1",
+      name: "Z",
+      color: "bg-fuchsia-500",
+      cells: [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [2, 1],
+      ],
+    },
+    {
+      id: "z2",
+      name: "Z",
+      color: "bg-fuchsia-700",
+      cells: [
+        [0, 0],
+        [1, 1],
+        [1, 0],
+        [2, 1],
+      ],
+    },
+    {
+      id: "long-z",
+      name: "Long-Z",
+      color: "bg-purple-400",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+        [1, 2],
+        [1, 3],
+      ],
+    },
+    {
+      id: "bar2",
+      name: "Two-bar",
+      color: "bg-pink-300",
+      cells: [
+        [0, 0],
+        [0, 1],
+      ],
+    },
+    {
+      id: "t",
+      name: "T",
+      color: "bg-emerald-600",
+      cells: [
+        [1, 0],
+        [0, 1],
+        [1, 1],
+        [2, 1],
+      ],
+    },
+    {
+      id: "little-l",
+      name: "Little L",
+      color: "bg-cyan-400",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [1, 1],
+      ],
+    },
+  ],
+  alternate: [
+    {
+      id: "f",
+      name: "F",
+      color: "bg-sky-500",
+      cells: [
+        [1, 0],
+        [0, 1],
+        [1, 1],
+        [1, 2],
+        [2, 2],
+      ],
+    },
+    {
+      id: "u",
+      name: "U",
+      color: "bg-emerald-500",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [1, 0],
+        [2, 0],
+        [2, 1],
+      ],
+    },
+    {
+      id: "w",
+      name: "W",
+      color: "bg-fuchsia-500",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [1, 1],
+        [1, 2],
+        [2, 2],
+      ],
+    },
+    {
+      id: "n",
+      name: "N",
+      color: "bg-amber-500",
+      cells: [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [2, 1],
+      ],
+    },
+    {
+      id: "s",
+      name: "S",
+      color: "bg-rose-500",
+      cells: [
+        [1, 0],
+        [2, 0],
+        [0, 1],
+        [1, 1],
+      ],
+    },
+    {
+      id: "t2",
+      name: "T",
+      color: "bg-indigo-600",
+      cells: [
+        [1, 0],
+        [0, 1],
+        [1, 1],
+        [2, 1],
+      ],
+    },
+    {
+      id: "l3",
+      name: "L",
+      color: "bg-violet-500",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+        [1, 0],
+      ],
+    },
+    {
+      id: "square",
+      name: "Square",
+      color: "bg-pink-500",
+      cells: [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ],
+    },
+    {
+      id: "z",
+      name: "Z",
+      color: "bg-purple-500",
+      cells: [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [2, 1],
+      ],
+    },
+    {
+      id: "bar3",
+      name: "Three",
+      color: "bg-orange-500",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [0, 2],
+      ],
+    },
+    {
+      id: "little-l",
+      name: "Hook",
+      color: "bg-cyan-500",
+      cells: [
+        [0, 0],
+        [0, 1],
+        [1, 1],
+      ],
+    },
+    {
+      id: "bar2",
+      name: "Two",
+      color: "bg-pink-300",
+      cells: [
+        [0, 0],
+        [0, 1],
+      ],
+    },
+  ],
+};
 
 function normalize(cells) {
   const minX = Math.min(...cells.map(([x]) => x));
@@ -296,19 +431,28 @@ function makeBoard() {
 }
 
 const BOARD = makeBoard();
-const PIECE_BY_ID = Object.fromEntries(PIECES.map((piece) => [piece.id, piece]));
-const TRANSFORMS = Object.fromEntries(PIECES.map((piece) => [piece.id, getUniqueTransforms(piece.cells)]));
-const PIECE_PREVIEW = Object.values(TRANSFORMS).reduce(
-  (max, shapes) => {
-    shapes.forEach((shape) => {
-      const width = Math.max(...shape.map(([x]) => x)) + 1;
-      const height = Math.max(...shape.map(([, y]) => y)) + 1;
-      max.cols = Math.max(max.cols, width);
-      max.rows = Math.max(max.rows, height);
-    });
-    return max;
-  },
-  { cols: 0, rows: 0 }
+const PIECE_SET_TRANSFORMS = Object.fromEntries(
+  Object.entries(PIECE_SETS).map(([setId, pieces]) => [
+    setId,
+    Object.fromEntries(pieces.map((piece) => [piece.id, getUniqueTransforms(piece.cells)])),
+  ])
+);
+const PIECE_SET_PREVIEWS = Object.fromEntries(
+  Object.entries(PIECE_SET_TRANSFORMS).map(([setId, transforms]) => [
+    setId,
+    Object.values(transforms).reduce(
+      (max, shapes) => {
+        shapes.forEach((shape) => {
+          const width = Math.max(...shape.map(([x]) => x)) + 1;
+          const height = Math.max(...shape.map(([, y]) => y)) + 1;
+          max.cols = Math.max(max.cols, width);
+          max.rows = Math.max(max.rows, height);
+        });
+        return max;
+      },
+      { cols: 0, rows: 0 }
+    ),
+  ])
 );
 
 function cellKey(r, c) {
@@ -330,13 +474,13 @@ function getTargetCells(monthIndex, weekdayIndex, day) {
   ];
 }
 
-function buildPlacements(blockedSet) {
+function buildPlacements(blockedSet, pieces, transforms) {
   const placementsByPiece = {};
   const placementsByCellAndPiece = new Map();
 
-  for (const piece of PIECES) {
+  for (const piece of pieces) {
     const all = [];
-    for (const shape of TRANSFORMS[piece.id]) {
+    for (const shape of transforms[piece.id]) {
       const width = Math.max(...shape.map(([x]) => x)) + 1;
       const height = Math.max(...shape.map(([, y]) => y)) + 1;
       for (let r = 0; r <= BOARD_ROWS - height; r += 1) {
@@ -365,11 +509,11 @@ function buildPlacements(blockedSet) {
   return { placementsByPiece, placementsByCellAndPiece };
 }
 
-function solvePuzzle(blockedSet, lockedPlacements = []) {
+function solvePuzzle(blockedSet, pieces, transforms, lockedPlacements = []) {
   const openCells = [...BOARD.valid].filter((key) => !blockedSet.has(key));
-  const { placementsByCellAndPiece } = buildPlacements(blockedSet);
+  const { placementsByCellAndPiece } = buildPlacements(blockedSet, pieces, transforms);
   const uncovered = new Set(openCells);
-  const remainingPieces = new Set(PIECES.map((piece) => piece.id));
+  const remainingPieces = new Set(pieces.map((piece) => piece.id));
   const solution = [];
 
   for (const placement of lockedPlacements) {
@@ -419,15 +563,15 @@ function solvePuzzle(blockedSet, lockedPlacements = []) {
   return recurse() ? solution.map((item) => ({ ...item })) : null;
 }
 
-function solveTarget(monthIndex, weekdayIndex, day) {
+function solveTarget(monthIndex, weekdayIndex, day, pieces, transforms) {
   const yellow = getTargetCells(monthIndex, weekdayIndex, day);
   const blockedSet = new Set(yellow);
-  const solution = solvePuzzle(blockedSet);
+  const solution = solvePuzzle(blockedSet, pieces, transforms);
   if (!solution) return null;
   return { monthIndex, weekdayIndex, day, yellow, solution };
 }
 
-function generateRandomPuzzle() {
+function generateRandomPuzzle(pieces, transforms) {
   const candidates = [];
   for (let monthIndex = 0; monthIndex < 12; monthIndex += 1) {
     for (let weekdayIndex = 0; weekdayIndex < 7; weekdayIndex += 1) {
@@ -443,14 +587,14 @@ function generateRandomPuzzle() {
   }
 
   for (const candidate of candidates) {
-    const puzzle = solveTarget(candidate.monthIndex, candidate.weekdayIndex, candidate.day);
+    const puzzle = solveTarget(candidate.monthIndex, candidate.weekdayIndex, candidate.day, pieces, transforms);
     if (puzzle) return puzzle;
   }
 
   return null;
 }
 
-function PieceMini({ piece, selected, placed, orientation, onClick }) {
+function PieceMini({ piece, selected, placed, orientation, onClick, preview }) {
   const shape = applyOrientation(piece.cells, orientation.rotation, orientation.flipped);
   const width = Math.max(...shape.map(([x]) => x)) + 1;
   const height = Math.max(...shape.map(([, y]) => y)) + 1;
@@ -463,8 +607,8 @@ function PieceMini({ piece, selected, placed, orientation, onClick }) {
       <div
         className="flex items-center justify-center"
         style={{
-          width: `calc(${PIECE_PREVIEW.cols} * 1.1rem + ${(PIECE_PREVIEW.cols - 1) * 0.25}rem)`,
-          height: `calc(${PIECE_PREVIEW.rows} * 1.1rem + ${(PIECE_PREVIEW.rows - 1) * 0.25}rem)`,
+          width: `calc(${preview.cols} * 1.1rem + ${(preview.cols - 1) * 0.25}rem)`,
+          height: `calc(${preview.rows} * 1.1rem + ${(preview.rows - 1) * 0.25}rem)`,
         }}
       >
         <div
@@ -498,11 +642,20 @@ export default function CalendarCoverPuzzleGame() {
   const [targetWeekdayIndex, setTargetWeekdayIndex] = useState(6);
   const [targetDay, setTargetDay] = useState(25);
   const [boardFrameWidth, setBoardFrameWidth] = useState(0);
-  const [puzzle, setPuzzle] = useState(() => solveTarget(8, 6, 25) || generateRandomPuzzle());
+  const [pieceSet, setPieceSet] = useState("classic");
+  const pieces = useMemo(() => PIECE_SETS[pieceSet], [pieceSet]);
+  const pieceById = useMemo(() => Object.fromEntries(pieces.map((piece) => [piece.id, piece])), [pieces]);
+  const transforms = useMemo(() => PIECE_SET_TRANSFORMS[pieceSet], [pieceSet]);
+  const piecePreview = useMemo(() => PIECE_SET_PREVIEWS[pieceSet], [pieceSet]);
+  const [puzzle, setPuzzle] = useState(() => {
+    const initialSet = PIECE_SETS.classic;
+    const initialTransforms = PIECE_SET_TRANSFORMS.classic;
+    return solveTarget(8, 6, 25, initialSet, initialTransforms) || generateRandomPuzzle(initialSet, initialTransforms);
+  });
   const [placements, setPlacements] = useState({});
-  const [selectedPieceId, setSelectedPieceId] = useState(PIECES[0].id);
+  const [selectedPieceId, setSelectedPieceId] = useState(PIECE_SETS.classic[0].id);
   const [orientations, setOrientations] = useState(
-    Object.fromEntries(PIECES.map((piece) => [piece.id, { rotation: 0, flipped: false }]))
+    Object.fromEntries(PIECE_SETS.classic.map((piece) => [piece.id, { rotation: 0, flipped: false }]))
   );
   const [hoverAnchor, setHoverAnchor] = useState(null);
   const [message, setMessage] = useState(
@@ -521,11 +674,11 @@ export default function CalendarCoverPuzzleGame() {
   const selectedShape = useMemo(() => {
     if (!selectedPieceId) return null;
     return applyOrientation(
-      PIECE_BY_ID[selectedPieceId].cells,
+      pieceById[selectedPieceId].cells,
       orientations[selectedPieceId].rotation,
       orientations[selectedPieceId].flipped
     );
-  }, [selectedPieceId, orientations]);
+  }, [selectedPieceId, orientations, pieceById]);
 
   const selectedShapeCenter = useMemo(() => {
     if (!selectedShape?.length) return null;
@@ -572,14 +725,14 @@ export default function CalendarCoverPuzzleGame() {
   }, [selectedPieceId, selectedShape, hoverAnchor, placements, puzzle, occupiedCellToPiece]);
 
   function resetOrientations() {
-    setOrientations(Object.fromEntries(PIECES.map((piece) => [piece.id, { rotation: 0, flipped: false }])));
+    setOrientations(Object.fromEntries(pieces.map((piece) => [piece.id, { rotation: 0, flipped: false }])));
   }
 
   function prepareNextPuzzle() {
     setMessage("Generating a solvable puzzle...");
     setPlacements({});
     setHoverAnchor(null);
-    setSelectedPieceId(PIECES[0].id);
+    setSelectedPieceId(pieces[0].id);
     setIsCelebrating(false);
     resetOrientations();
   }
@@ -587,7 +740,7 @@ export default function CalendarCoverPuzzleGame() {
   function applyTarget(monthIndex, weekdayIndex, day) {
     prepareNextPuzzle();
     setTimeout(() => {
-      const nextPuzzle = solveTarget(monthIndex, weekdayIndex, day);
+      const nextPuzzle = solveTarget(monthIndex, weekdayIndex, day, pieces, transforms);
       if (nextPuzzle) {
         setPuzzle(nextPuzzle);
         setTargetMonthIndex(monthIndex);
@@ -603,7 +756,7 @@ export default function CalendarCoverPuzzleGame() {
   function startRandomPuzzle() {
     prepareNextPuzzle();
     setTimeout(() => {
-      const nextPuzzle = generateRandomPuzzle();
+      const nextPuzzle = generateRandomPuzzle(pieces, transforms);
       if (nextPuzzle) {
         setPuzzle(nextPuzzle);
         setTargetMonthIndex(nextPuzzle.monthIndex);
@@ -616,7 +769,7 @@ export default function CalendarCoverPuzzleGame() {
     }, 20);
   }
 
-  const isSolved = Boolean(puzzle) && Object.keys(placements).length === PIECES.length;
+  const isSolved = Boolean(puzzle) && Object.keys(placements).length === pieces.length;
   const displayedMessage = isSolved
     ? "Perfect. Everything is covered except the highlighted month, weekday, and date."
     : message;
@@ -655,14 +808,14 @@ export default function CalendarCoverPuzzleGame() {
       [selectedPieceId]: {
         pieceId: selectedPieceId,
         cells,
-        color: PIECE_BY_ID[selectedPieceId].color,
+        color: pieceById[selectedPieceId].color,
       },
     }));
-    if (Object.keys(placements).length + 1 === PIECES.length) {
+    if (Object.keys(placements).length + 1 === pieces.length) {
       setIsCelebrating(true);
     }
 
-    const nextUnplaced = PIECES.find((piece) => piece.id !== selectedPieceId && !placements[piece.id]);
+    const nextUnplaced = pieces.find((piece) => piece.id !== selectedPieceId && !placements[piece.id]);
     if (nextUnplaced) setSelectedPieceId(nextUnplaced.id);
   }
 
@@ -706,7 +859,7 @@ export default function CalendarCoverPuzzleGame() {
 
   function giveHint() {
     if (!puzzle) return;
-    const solution = solvePuzzle(new Set(puzzle.yellow), getLockedPlacements());
+    const solution = solvePuzzle(new Set(puzzle.yellow), pieces, transforms, getLockedPlacements());
 
     if (!solution) {
       setIsCelebrating(false);
@@ -723,7 +876,7 @@ export default function CalendarCoverPuzzleGame() {
       [next.pieceId]: {
         pieceId: next.pieceId,
         cells: next.cells,
-        color: PIECE_BY_ID[next.pieceId].color,
+        color: pieceById[next.pieceId].color,
       },
     }));
     setSelectedPieceId(next.pieceId);
@@ -732,7 +885,7 @@ export default function CalendarCoverPuzzleGame() {
 
   function solveAll() {
     if (!puzzle) return;
-    const solution = solvePuzzle(new Set(puzzle.yellow), getLockedPlacements());
+    const solution = solvePuzzle(new Set(puzzle.yellow), pieces, transforms, getLockedPlacements());
 
     if (!solution) {
       setIsCelebrating(false);
@@ -745,11 +898,11 @@ export default function CalendarCoverPuzzleGame() {
       solved[item.pieceId] = {
         pieceId: item.pieceId,
         cells: item.cells,
-        color: PIECE_BY_ID[item.pieceId].color,
+        color: pieceById[item.pieceId].color,
       };
     });
     setPlacements(solved);
-    setIsCelebrating(solution.length === PIECES.length);
+    setIsCelebrating(solution.length === pieces.length);
     setMessage("Solved from the current board.");
   }
 
@@ -765,7 +918,7 @@ export default function CalendarCoverPuzzleGame() {
     if (!BOARD.valid.has(key)) return "bg-transparent border-transparent";
     if (puzzle?.yellow.includes(key)) return "bg-yellow-300 border-slate-500";
     const owner = occupiedCellToPiece.get(key);
-    if (owner) return `${PIECE_BY_ID[owner].color} border-slate-700 text-white`;
+    if (owner) return `${pieceById[owner].color} border-slate-700 text-white`;
     if (previewCells.includes(key)) return "bg-slate-300 border-slate-500";
     return "bg-slate-200 border-slate-400";
   }
@@ -814,6 +967,24 @@ export default function CalendarCoverPuzzleGame() {
             <Button variant="outline" className="rounded-2xl" onClick={solveAll}>
               <CheckCircle2 className="mr-2 h-4 w-4" /> Solve
             </Button>
+            <Button
+              variant="outline"
+              className="rounded-2xl"
+              onClick={() => {
+                const nextSet = pieceSet === "classic" ? "alternate" : "classic";
+                setPieceSet(nextSet);
+                setPlacements({});
+                setHoverAnchor(null);
+                setSelectedPieceId(PIECE_SETS[nextSet][0].id);
+                setOrientations(
+                  Object.fromEntries(PIECE_SETS[nextSet].map((piece) => [piece.id, { rotation: 0, flipped: false }]))
+                );
+                setIsCelebrating(false);
+                setMessage(`Switched to the ${nextSet === "classic" ? "classic" : "alternate"} piece set.`);
+              }}
+            >
+              {pieceSet === "classic" ? "Alternate pieces" : "Classic pieces"}
+            </Button>
           </div>
         </div>
 
@@ -823,10 +994,11 @@ export default function CalendarCoverPuzzleGame() {
               <CardTitle className="text-lg">Pieces</CardTitle>
             </CardHeader>
             <CardContent className="grid grid-cols-2 gap-3">
-              {PIECES.map((piece) => (
+              {pieces.map((piece) => (
                 <PieceMini
                   key={piece.id}
                   piece={piece}
+                  preview={piecePreview}
                   placed={Boolean(placements[piece.id])}
                   selected={selectedPieceId === piece.id}
                   orientation={orientations[piece.id]}
